@@ -1,27 +1,20 @@
-# سام (PWA) — راهنمای استقرار
+# سام (PWA) — راهنمای استقرار و پنهان‌سازی آدرس سرور
 
-فایل‌های این پوشه یک سایت ایستاست؛ نیازی به ساخت (build) ندارد.
+ساختار فایل‌ها (پوشه‌ی `api` حتماً با همین نام باشد):
+```
+index.html   sw.js   manifest.webmanifest   vercel.json
+icon-192.png  icon-512.png  icon-maskable.png  apple-touch-icon.png
+api/index.js
+```
 
-## راه ۱ — Vercel از طریق GitHub (از گوشی هم ممکن است)
-1. در github.com یک مخزن (repository) جدید بساز؛ مثلاً `sam-app` (می‌تواند Private باشد).
-2. در صفحه‌ی مخزن: Add file ← Upload files و همه‌ی فایل‌های این پوشه را آپلود و Commit کن.
-3. در vercel.com: Add New ← Project ← مخزن `sam-app` را Import کن.
-4. Framework Preset را روی Other بگذار، بقیه‌ی تنظیمات را دست نزن ← Deploy.
-5. آدرس نهایی شبیه `sam-app.vercel.app` است.
+## جایگزینی در GitHub (هر چهار فایل با هم)
+- `index.html`، `sw.js`، `vercel.json`: فایل را باز کن، مداد (Edit) را بزن، متن را عوض کن و Commit کن. اگر `vercel.json` هنوز نیست: Add file ← Create new file.
+- `api/index.js`: Add file ← Create new file؛ در کادر نام بنویس `api/index.js` (با اسلش، پوشه خودش ساخته می‌شود)، متن را بچسبان و Commit کن.
+- اگر فقط `index.html` را عوض کنی برنامه کار نمی‌کند.
 
-## راه ۲ — سریع‌تر، بدون GitHub: Netlify Drop
-در app.netlify.com/drop کل پوشه (یا فایل zip) را بکش و رها کن؛ آدرس همان لحظه ساخته می‌شود.
+## بعد از استقرار
+- در تب Network مرورگر فقط آدرس دامنه‌ی خودت (`/api`) دیده می‌شود.
+- (اختیاری) در Vercel: Project ← Settings ← Environment Variables، متغیر `SAM_API` را با آدرس کامل تابع اضافه و Redeploy کن تا آدرس پشت‌صحنه حتی در کد مخزن هم نباشد. مخزن را Private نگه دار.
 
-## بعد از استقرار (الزامی برای ورود با تلگرام)
-1. در تلگرام با @BotFather گفتگو کن.
-2. دستور `/setdomain` را بفرست، ربات `@Sampayman_bot` را انتخاب کن.
-3. آدرس سایت را بدون https:// بفرست؛ مثلاً `sam-app.vercel.app`.
-4. آدرس را در مرورگر باز کن و «ورود با تلگرام» را بزن.
-
-## نصب روی گوشی و ویندوز
-- اندروید (Chrome): منوی سه‌نقطه ← Install app / افزودن به صفحه‌ی اصلی.
-- آیفون (Safari): دکمه‌ی اشتراک ← Add to Home Screen.
-- ویندوز (Chrome یا Edge): آیکن نصب در نوار آدرس.
-
-## حریم خصوصی
-هر کاربر فقط پروژه‌های خودش را می‌بیند؛ حتی مدیر سامانه به محتوای پروژه‌های دیگران دسترسی ندارد.
+## نکته
+این کار آدرس سرور را پنهان می‌کند، نه کد را. کد صفحه همیشه قابل خواندن است؛ امنیت واقعی از ورود با کد و کنترل دسترسی در سرور می‌آید.
